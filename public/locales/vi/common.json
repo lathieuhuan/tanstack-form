@@ -1,0 +1,16 @@
+{
+  "NAME": "Tên",
+  "ERROR": "Lỗi",
+  "ENTER": "Nhập",
+  "SELECT": "Chọn",
+  "ERRORS": {
+    "REQUIRED": "Thông tin này là bắt buộc",
+    "STRING_TOO_SHORT": "Vui lòng nhập ít nhất {{minimum}} ký tự",
+    "NUMBER_TOO_SMALL": "Vui lòng nhập giá trị không nhỏ hơn {{minimum}}",
+    "LIST_TOO_SMALL": "Vui lòng thêm ít nhất {{minimum}} mục"
+  },
+  "ACTION": {
+    "ADD": "Thêm",
+    "REMOVE": "Xóa"
+  }
+}

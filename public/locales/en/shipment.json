@@ -1,0 +1,40 @@
+{
+  "ERRORS": {
+    "TOO_FEW_CARGO_ITEMS": "Please add at least one cargo"
+  },
+  "AIR": "Air",
+  "SEA": "Sea",
+  "ROAD": "Road",
+  "RAIL": "Rail",
+  "PICKUP": "Pickup",
+  "MAIN_TRANSIT": "Main Transit",
+  "DELIVERY": "Delivery",
+  "CM": "cm",
+  "IN": "in",
+  "KG": "kg",
+  "LB": "lb",
+  "SHIPMENT_FORM_SECTION": {
+    "HEADER": "Header",
+    "CARGO": "Cargo",
+    "TABLE_OF_CONTENTS": "Table of Contents"
+  },
+  "CARGOS": "Cargos",
+  "HAZARDOUS_DECLARATION": "Hazardous Declaration",
+  "REFERENCE_ID": "Reference ID",
+  "MODE_OF_TRANSPORT": "Mode of Transport",
+  "INCOTERMS": "Incoterms",
+  "DESCRIPTION": "Description",
+  "QUANTITY": "Quantity",
+  "HAZARDOUS": "Hazardous",
+  "LENGTH": "Length",
+  "WIDTH": "Width",
+  "HEIGHT": "Height",
+  "UNIT": "Unit",
+  "VALUE": "Value",
+  "CARGO_TITLE": "Cargo #{{index}}",
+  "CARGO_SELECT_PROMPT": "Select a cargo on the side",
+  "CARGO_EMPTY": "No cargo found",
+  "NEW_CARGO": "New Cargo",
+  "DIMENSIONS": "Dimensions",
+  "WEIGHT": "Weight"
+}

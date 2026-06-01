@@ -1,0 +1,40 @@
+{
+  "ERRORS": {
+    "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một thùng hàng"
+  },
+  "AIR": "Hàng không",
+  "SEA": "Đường Biển",
+  "ROAD": "Đường bộ",
+  "RAIL": "Đường Sắt",
+  "PICKUP": "Nhận hàng",
+  "MAIN_TRANSIT": "Vận chuyển chính",
+  "DELIVERY": "Giao hàng",
+  "CM": "cm",
+  "IN": "inch",
+  "KG": "kg",
+  "LB": "lb",
+  "SHIPMENT_FORM_SECTION": {
+    "HEADER": "Thông tin chung",
+    "CARGO": "Hàng hóa",
+    "TABLE_OF_CONTENTS": "Mục lục"
+  },
+  "CARGOS": "Danh sách hàng",
+  "HAZARDOUS_DECLARATION": "Khai báo hàng nguy hiểm",
+  "REFERENCE_ID": "Mã tham chiếu",
+  "MODE_OF_TRANSPORT": "Phương thức vận chuyển",
+  "INCOTERMS": "Điều khoản Incoterms",
+  "DESCRIPTION": "Mô tả",
+  "QUANTITY": "Số lượng",
+  "HAZARDOUS": "Nguy hiểm",
+  "LENGTH": "Chiều dài",
+  "WIDTH": "Chiều rộng",
+  "HEIGHT": "Chiều cao",
+  "UNIT": "Đơn vị",
+  "VALUE": "Giá trị",
+  "CARGO_TITLE": "Thùng hàng #{{index}}",
+  "CARGO_SELECT_PROMPT": "Chọn một thùng hàng ở cạnh bên",
+  "CARGO_EMPTY": "Không tìm thấy thùng hàng nào",
+  "NEW_CARGO": "Thùng hàng mới",
+  "DIMENSIONS": "Kích thước",
+  "WEIGHT": "Trọng lượng"
+}

@@ -1,0 +1,16 @@
+{
+  "NAME": "Name",
+  "ERROR": "Error",
+  "ENTER": "Enter",
+  "SELECT": "Select",
+  "ERRORS": {
+    "REQUIRED": "This field is required",
+    "STRING_TOO_SHORT": "Please enter at least {{minimum}} characters",
+    "NUMBER_TOO_SMALL": "Please enter value not less than {{minimum}}",
+    "LIST_TOO_SMALL": "Please enter at least {{minimum}} items"
+  },
+  "ACTION": {
+    "ADD": "Add",
+    "REMOVE": "Remove"
+  }
+}
