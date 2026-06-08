@@ -9,9 +9,8 @@ type SubmitButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | 
 };
 
 export function SubmitButton({ form, onClick, ...props }: SubmitButtonProps) {
-  const [isSubmitting, canSubmit, errors] = useStore(form.store, (state) => [
+  const [isSubmitting, errors] = useStore(form.store, (state) => [
     state.isSubmitting,
-    state.canSubmit,
     state.errors,
   ]);
 
@@ -27,7 +26,7 @@ export function SubmitButton({ form, onClick, ...props }: SubmitButtonProps) {
         form.handleSubmit();
       }}
       {...props}
-      disabled={!canSubmit || isSubmitting || props.disabled}
+      disabled={isSubmitting || props.disabled}
     >
       {children}
     </Button>

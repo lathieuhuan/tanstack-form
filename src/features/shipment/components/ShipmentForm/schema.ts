@@ -8,17 +8,18 @@ import {
   EIncoterms,
   ERoutingLegType,
 } from "./constants";
+
 const positiveNumberSchema = z.number().nullable().pipe(z.number().min(1));
 
 const dimensionsSchema = z.object({
   length: positiveNumberSchema,
-  width: z.number().min(0),
-  height: z.number().min(0),
+  width: positiveNumberSchema,
+  height: positiveNumberSchema,
   unit: z.enum(EDimensionUnit),
 });
 
 const weightSchema = z.object({
-  value: z.number().min(0),
+  value: positiveNumberSchema,
   unit: z.enum(EWeightUnit),
 });
 
@@ -31,7 +32,7 @@ const shipmentHeaderSchema = z.object({
 export const cargoItemSchema = z.object({
   // id: z.string().min(1),
   description: z.string().min(1),
-  quantity: z.number().int().min(1),
+  quantity: positiveNumberSchema,
   dimensions: dimensionsSchema,
   weight: weightSchema,
   isHazardous: z.boolean(),
@@ -49,11 +50,11 @@ const routingLegSchema = z.object({
   carrier: z.string().min(1),
 });
 
-const totalsSchema = z.object({
-  totalActualWeight: z.number().min(0),
-  totalVolume: z.number().min(0),
-  chargeableWeight: z.number().min(0),
-});
+// const totalsSchema = z.object({
+//   totalActualWeight: z.number().min(0),
+//   totalVolume: z.number().min(0),
+//   chargeableWeight: z.number().min(0),
+// });
 
 const formMetaSchema = z.object({
   activeCargoIndex: z.number().min(0),
@@ -67,7 +68,6 @@ export const schema = z.object({
   }),
   hazardousDeclaration: hazardousDeclarationSchema.nullable(),
   routingLegs: z.array(routingLegSchema).min(1),
-  totals: totalsSchema,
 });
 
 export type FormMeta = z.infer<typeof formMetaSchema>;

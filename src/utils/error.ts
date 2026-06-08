@@ -102,6 +102,17 @@ export function parseZodIssue(issue: $ZodIssue): ParseErrorMessageResult {
             message: DEFAULT_ERROR,
           };
       }
+    case "invalid_type":
+      switch (issue.expected) {
+        case "number":
+          return {
+            message: ERRORS.REQUIRED_NUMBER,
+          };
+        default:
+          return {
+            message: DEFAULT_ERROR,
+          };
+      }
     default:
       return {
         message: DEFAULT_ERROR,

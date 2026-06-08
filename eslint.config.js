@@ -19,7 +19,7 @@ export default defineConfig([
       'no-empty-pattern': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
-      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true }],
     },
     languageOptions: {
       globals: globals.browser,

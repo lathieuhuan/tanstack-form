@@ -5,6 +5,7 @@
   "SELECT": "Select",
   "ERRORS": {
     "REQUIRED": "This field is required",
+    "REQUIRED_NUMBER": "Please enter a number",
     "STRING_TOO_SHORT": "Please enter at least {{minimum}} characters",
     "NUMBER_TOO_SMALL": "Please enter value not less than {{minimum}}",
     "LIST_TOO_SMALL": "Please enter at least {{minimum}} items"

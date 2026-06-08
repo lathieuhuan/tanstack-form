@@ -43,15 +43,15 @@ export const ERRORS = {
 
 export const DEFAULT_CARGO_ITEM: CargoItemSchema = {
   description: "",
-  quantity: 0,
+  quantity: null,
   dimensions: {
     length: null,
-    width: 0,
-    height: 0,
+    width: null,
+    height: null,
     unit: EDimensionUnit.CM,
   },
   weight: {
-    value: 0,
+    value: null,
     unit: EWeightUnit.KG,
   },
   isHazardous: false,
@@ -75,9 +75,4 @@ export const DEFAULT_VALUES: FormInputs = {
       carrier: "",
     },
   ],
-  totals: {
-    totalActualWeight: 0,
-    totalVolume: 0,
-    chargeableWeight: 0,
-  },
 };
