@@ -1,5 +1,7 @@
+import type { CargoItemSchema, FormValues } from "./schema";
+import { schema } from "./schema";
+
 import { formOpts, useForm } from "./context";
-import { type CargoItemSchema, type FormValues } from "./schema";
 
 import { LogButton } from "@/components/form";
 import { ActiveCargo } from "./ActiveCargo";
@@ -12,15 +14,13 @@ type ShipmentFormProps = {
 };
 
 export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
-  const handleSubmit = ({ value }: { value: FormValues }) => {
-    console.log("Submit");
-    console.log(value);
-    onSubmit?.(value);
-  };
-
   const form = useForm({
     ...formOpts,
-    onSubmit: handleSubmit,
+    onSubmit: ({ value }) => {
+      console.log("Submit");
+      console.log(value);
+      onSubmit?.(schema.parse(value));
+    },
     onSubmitInvalid: ({ formApi }) => {
       console.log("Submit invalid");
       console.log(formApi.getAllErrors());

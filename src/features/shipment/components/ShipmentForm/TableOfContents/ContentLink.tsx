@@ -10,7 +10,7 @@ export function ContentLink({ active, href, className, ...rest }: ContentLinkPro
     <a
       href={`#${href}`}
       className={cn(
-        'block rounded-sm px-2 py-0.5',
+        'block rounded-sm px-2 py-1',
         active ? 'bg-blue-100 hover:bg-blue-200' : 'hover:bg-gray-200',
         className,
       )}

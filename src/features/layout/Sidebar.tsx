@@ -24,7 +24,7 @@ export function Sidebar() {
             id="app-language"
             options={LANGUAGE_OPTIONS}
             value={i18n.language}
-            onValueChange={handleChangeLanguage}
+            onChange={handleChangeLanguage}
           />
         </div>
       </div>

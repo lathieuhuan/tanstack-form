@@ -5,7 +5,7 @@ import { FormField } from "@/components/form";
 import { Input } from "@/components/Input";
 import { Select } from "@/components/Select";
 
-import { SECTION_ID } from "./config";
+import { SECTION_ID } from "./constants";
 import { useFormContext } from "./context";
 import { useIncotermsOptions } from "./hooks/useIncotermsOptions";
 import { useTransportModeOptions } from "./hooks/useTransportModeOptions";

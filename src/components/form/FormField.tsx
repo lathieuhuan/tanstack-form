@@ -7,6 +7,7 @@ import { useFieldError } from "./hooks/useFieldError";
 
 type FormFieldChildProps = HTMLAttributes<HTMLElement> & {
   name?: string;
+  "aria-invalid"?: boolean;
   value?: unknown;
   onChange?: (...args: unknown[]) => void;
   onBlur?: () => void;
@@ -23,6 +24,8 @@ type FormFieldProps = {
 export function FormField({ className, label, defaultValue, children, field }: FormFieldProps) {
   const { isTouched, isValid, errors } = field.state.meta;
   const value = field.state.value ?? defaultValue;
+
+  const isInvalid = isTouched && !isValid;
 
   const error = useFieldError(errors);
 
@@ -46,6 +49,7 @@ export function FormField({ className, label, defaultValue, children, field }: F
       {cloneElement(children, {
         id: field.name,
         name: field.name,
+        "aria-invalid": isInvalid,
         value,
         onChange: handleChange,
         onBlur: handleBlur,

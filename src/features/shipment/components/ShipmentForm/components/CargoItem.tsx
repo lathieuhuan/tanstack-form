@@ -9,6 +9,7 @@ import { FormField } from "@/components/form";
 import { Input } from "@/components/Input";
 import { InputNumber } from "@/components/InputNumber";
 import { Select } from "@/components/Select";
+import { FieldGroup, FieldLegend, FieldSeparator, FieldSet } from "@/components/Field";
 
 type CargoItemProps = {
   index: number;
@@ -22,7 +23,7 @@ export function CargoItem({ index }: CargoItemProps) {
   const weightUnitOptions = useWeightUnitOptions();
 
   return (
-    <div className="space-y-4">
+    <FieldGroup>
       <div className="grid grid-cols-3 gap-4">
         <AppField
           name={`cargoItems[${index}].description`}
@@ -59,103 +60,72 @@ export function CargoItem({ index }: CargoItemProps) {
         />
       </div>
 
-      <fieldset>
-        <legend className="text-lg font-semibold">{t("shipment:DIMENSIONS")}</legend>
+      <FieldSeparator />
 
-        <AppField
-          name={`cargoItems[${index}].dimensions.length`}
-          children={(field) => (
-            <FormField field={field} label={t("shipment:LENGTH")}>
-              <InputNumber />
-            </FormField>
-          )}
-        />
-        <AppField
-          name={`cargoItems[${index}].dimensions.width`}
-          children={(field) => (
-            <FormField field={field} label={t("shipment:WIDTH")}>
-              <InputNumber />
-            </FormField>
-          )}
-        />
-        <AppField
-          name={`cargoItems[${index}].dimensions.height`}
-          children={(field) => (
-            <FormField field={field} label={t("shipment:HEIGHT")}>
-              <InputNumber />
-            </FormField>
-          )}
-        />
+      <FieldSet>
+        <FieldLegend>{t("shipment:DIMENSIONS")}</FieldLegend>
 
-        <AppField
-          name={`cargoItems[${index}].dimensions.unit`}
-          children={(field) => (
-            <FormField field={field} label={t("shipment:UNIT")}>
-              <Select options={dimensionUnitOptions} />
-            </FormField>
-          )}
-        />
-      </fieldset>
+        <div className="grid grid-cols-4 gap-4">
+          <AppField
+            name={`cargoItems[${index}].dimensions.length`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:LENGTH")}>
+                <InputNumber />
+              </FormField>
+            )}
+          />
+          <AppField
+            name={`cargoItems[${index}].dimensions.width`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:WIDTH")}>
+                <InputNumber />
+              </FormField>
+            )}
+          />
+          <AppField
+            name={`cargoItems[${index}].dimensions.height`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:HEIGHT")}>
+                <InputNumber />
+              </FormField>
+            )}
+          />
 
-      {/* <div className="h-px bg-gray-300" />
+          <AppField
+            name={`cargoItems[${index}].dimensions.unit`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:UNIT")}>
+                <Select options={dimensionUnitOptions} />
+              </FormField>
+            )}
+          />
+        </div>
+      </FieldSet>
 
-      <div className="text-lg font-semibold">{t("shipment:DIMENSIONS")}</div> */}
+      <FieldSeparator />
 
-      {/* <AppField
-        name={`cargoItems[${index}].dimensions.length`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:LENGTH")}>
-            <InputNumber />
-          </FormField>
-        )}
-      />
-      <AppField
-        name={`cargoItems[${index}].dimensions.width`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:WIDTH")}>
-            <InputNumber />
-          </FormField>
-        )}
-      />
-      <AppField
-        name={`cargoItems[${index}].dimensions.height`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:HEIGHT")}>
-            <InputNumber />
-          </FormField>
-        )}
-      />
+      <FieldSet>
+        <FieldLegend>{t("shipment:WEIGHT")}</FieldLegend>
 
-      <AppField
-        name={`cargoItems[${index}].dimensions.unit`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:UNIT")}>
-            <Select options={dimensionUnitOptions} />
-          </FormField>
-        )}
-      />
-      <div className="col-span-2" /> */}
-
-      <div className="col-span-3 h-px bg-gray-300" />
-
-      <div className="col-span-3 text-lg font-semibold">{t("shipment:WEIGHT")}</div>
-
-      <AppField
-        name={`cargoItems[${index}].weight.value`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:VALUE")}>
-            <InputNumber />
-          </FormField>
-        )}
-      />
-      <AppField
-        name={`cargoItems[${index}].weight.unit`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:UNIT")}>
-            <Select options={weightUnitOptions} />
-          </FormField>
-        )}
-      />
-    </div>
+        <div className="grid grid-cols-4 gap-4">
+          <AppField
+            name={`cargoItems[${index}].weight.value`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:VALUE")}>
+                <InputNumber />
+              </FormField>
+            )}
+          />
+          <AppField
+            name={`cargoItems[${index}].weight.unit`}
+            children={(field) => (
+              <FormField field={field} label={t("shipment:UNIT")}>
+                <Select options={weightUnitOptions} />
+              </FormField>
+            )}
+          />
+        </div>
+      </FieldSet>
+    </FieldGroup>
   );
 }

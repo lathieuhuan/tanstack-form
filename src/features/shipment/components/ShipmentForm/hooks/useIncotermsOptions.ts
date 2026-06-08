@@ -1,5 +1,5 @@
 import type { SelectOption } from "@/components/Select";
-import { EIncoterms } from "../schema";
+import { EIncoterms } from "../constants";
 
 export const useIncotermsOptions = () => {
   return Object.values(EIncoterms).map<SelectOption<EIncoterms>>((incoterm) => ({

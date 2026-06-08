@@ -2,7 +2,7 @@ import { useFormGroup } from "@tanstack/react-form";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { SECTION_ID } from "../config";
+import { SECTION_ID } from "../constants";
 import { useFormMeta } from "../hooks/useFormMeta";
 
 import { ContentLink } from "./ContentLink";

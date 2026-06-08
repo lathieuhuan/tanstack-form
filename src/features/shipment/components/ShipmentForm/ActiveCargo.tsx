@@ -1,13 +1,14 @@
+import { Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { SECTION_ID } from "./config";
-import { DEFAULT_CARGO_ITEM } from "./context";
+import { DEFAULT_CARGO_ITEM, SECTION_ID } from "./constants";
 import { useFormMeta } from "./hooks/useFormMeta";
 import { cargoItemSchema } from "./schema";
 
 import { Button } from "@/components/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/Card";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/Card";
 import { FormError } from "@/components/form";
+import { Tooltip } from "@/components/Tooltip";
 import { CargoItem } from "./components/CargoItem";
 
 export function ActiveCargo() {
@@ -67,14 +68,19 @@ export function ActiveCargo() {
                 <CardHeader className="flex justify-between items-center">
                   <CardTitle>{t("shipment:CARGO_TITLE", { index: activeIndex + 1 })}</CardTitle>
 
-                  <div className="flex gap-2">
-                    <Button variant="default" onClick={() => formGroup.handleSubmit()}>
-                      {t("common:ACTION.ADD")}
-                    </Button>
-                    <Button variant="destructive" onClick={handleDeleteCargo}>
-                      {t("common:ACTION.REMOVE")}
-                    </Button>
-                  </div>
+                  <CardAction className="flex gap-2">
+                    <Tooltip title={t("common:ACTION.ADD")}>
+                      <Button variant="default" onClick={() => formGroup.handleSubmit()}>
+                        <Plus />
+                      </Button>
+                    </Tooltip>
+
+                    <Tooltip title={t("common:ACTION.REMOVE")}>
+                      <Button variant="destructive" onClick={handleDeleteCargo}>
+                        <Trash2 />
+                      </Button>
+                    </Tooltip>
+                  </CardAction>
                 </CardHeader>
 
                 <CardContent>

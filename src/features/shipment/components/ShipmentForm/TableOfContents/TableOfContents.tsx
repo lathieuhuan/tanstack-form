@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { SECTION_ID } from "../config";
+import { SECTION_ID } from "../constants";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/Card";
 import { CargoMenu } from "./CargoMenu";
@@ -10,7 +10,7 @@ export function TableOfContents() {
   const { t } = useTranslation(["shipment"]);
 
   return (
-    <Card>
+    <Card size="sm">
       <CardHeader>
         <CardTitle className="text-base">
           {t("shipment:SHIPMENT_FORM_SECTION.TABLE_OF_CONTENTS")}

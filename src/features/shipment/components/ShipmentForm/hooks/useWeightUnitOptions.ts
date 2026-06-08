@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import type { SelectOption } from "@/components/Select";
-import { EWeightUnit } from "../schema";
+import { EWeightUnit } from "../constants";
 
 export const useWeightUnitOptions = () => {
   const { t } = useTranslation(["shipment"]);
