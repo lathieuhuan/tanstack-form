@@ -1,13 +1,7 @@
 import z from "zod";
 import { ERRORS } from "./constants";
 import { customZodMessage } from "@/utils/error";
-import {
-  EDimensionUnit,
-  EWeightUnit,
-  EModeOfTransport,
-  EIncoterms,
-  ERoutingLegType,
-} from "./constants";
+import { EDimensionUnit, EWeightUnit, EModeOfTransport, EIncoterms } from "./constants";
 
 const positiveNumberSchema = z.number().nullable().pipe(z.number().min(1));
 
@@ -45,7 +39,6 @@ const hazardousDeclarationSchema = z.object({
 });
 
 const routingLegSchema = z.object({
-  type: z.enum(ERoutingLegType),
   locationId: z.string().min(1),
   carrier: z.string().min(1),
 });
@@ -58,6 +51,7 @@ const routingLegSchema = z.object({
 
 const formMetaSchema = z.object({
   activeCargoIndex: z.number().min(0),
+  currentRoutingLegIndex: z.number().min(0),
 });
 
 export const schema = z.object({
@@ -67,12 +61,16 @@ export const schema = z.object({
     error: customZodMessage(ERRORS.TOO_FEW_CARGO_ITEMS),
   }),
   hazardousDeclaration: hazardousDeclarationSchema.nullable(),
-  routingLegs: z.array(routingLegSchema).min(1),
+  routingLegs: z.array(routingLegSchema).min(2, {
+    error: customZodMessage(ERRORS.INCORRECT_ROUTING_LEGS),
+  }),
 });
 
 export type FormMeta = z.infer<typeof formMetaSchema>;
 
-export type CargoItemSchema = z.input<typeof cargoItemSchema>;
+export type CargoItemType = z.input<typeof cargoItemSchema>;
+
+export type RoutingLegType = z.input<typeof routingLegSchema>;
 
 export type FormInputs = z.input<typeof schema>;
 

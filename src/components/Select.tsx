@@ -3,6 +3,7 @@ import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 
 import { cn } from "@/utils/style";
 import { useTranslation } from "react-i18next";
+import type { ClassValue } from "clsx";
 
 const SelectRoot = SelectPrimitive.Root;
 
@@ -186,28 +187,35 @@ export type SelectProps<T extends SelectValue, M extends boolean | undefined = f
   SelectPrimitive.Root.Props<T, M>,
   "children" | "onValueChange"
 > & {
-  options: SelectOption<T>[];
+  classNames?: {
+    trigger?: ClassValue;
+  };
+  options?: SelectOption<T>[];
   onChange?: SelectPrimitive.Root.Props<T, M>["onValueChange"];
 };
 
 function Select<T extends SelectValue, M extends boolean | undefined = false>({
+  classNames,
   options,
   onChange,
   ...rest
 }: SelectProps<T, M>) {
   const { t } = useTranslation("common");
 
+  const noOption = !options || options.length === 0;
+
   return (
     <SelectRoot {...rest} onValueChange={onChange} items={options}>
-      <SelectTrigger className="w-full">
+      <SelectTrigger className={cn("w-full", classNames?.trigger)}>
         <SelectValue placeholder={t("SELECT")} />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>
-        {options.map((option) => (
+        {options?.map((option) => (
           <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
             {option.label}
           </SelectItem>
         ))}
+        {noOption && <div className="p-2 text-muted-foreground text-sm">{t("NO_DATA")}</div>}
       </SelectContent>
     </SelectRoot>
   );

@@ -1,13 +1,15 @@
-import type { CargoItemSchema, FormValues } from "./schema";
+import type { CargoItemType, FormValues } from "./schema";
 import { schema } from "./schema";
 
 import { formOpts, useForm } from "./context";
 
 import { LogButton } from "@/components/form";
+import { Separator } from "@/components/Separator";
 import { ActiveCargo } from "./ActiveCargo";
-import { Header } from "./Header";
-import { TableOfContents } from "./TableOfContents";
 import { HazardousDeclaration } from "./HazardousDeclaration";
+import { Header } from "./Header";
+import { RoutingLegs } from "./RoutingLegs";
+import { TableOfContents } from "./TableOfContents";
 
 type ShipmentFormProps = {
   onSubmit?: (values: FormValues) => void;
@@ -29,7 +31,7 @@ export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
 
   const { AppForm, Subscribe, SubmitButton } = form;
 
-  const isHazardous = (cargoItems: CargoItemSchema[]) => {
+  const isHazardous = (cargoItems: CargoItemType[]) => {
     return cargoItems.some((cargo) => cargo.isHazardous);
   };
 
@@ -39,7 +41,10 @@ export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
         <div className="pt-4 grow space-y-4">
           <Header />
           <ActiveCargo />
+          <RoutingLegs />
         </div>
+
+        <Separator orientation="vertical" />
 
         <div className="pt-4 w-72 shrink-0 sticky top-0 space-y-4">
           <TableOfContents />

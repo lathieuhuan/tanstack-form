@@ -70,13 +70,17 @@ export function ActiveCargo() {
 
                   <CardAction className="flex gap-2">
                     <Tooltip title={t("common:ACTION.ADD")}>
-                      <Button variant="default" onClick={() => formGroup.handleSubmit()}>
+                      <Button
+                        variant="default"
+                        size="icon-sm"
+                        onClick={() => formGroup.handleSubmit()}
+                      >
                         <Plus />
                       </Button>
                     </Tooltip>
 
                     <Tooltip title={t("common:ACTION.REMOVE")}>
-                      <Button variant="destructive" onClick={handleDeleteCargo}>
+                      <Button variant="destructive" size="icon-sm" onClick={handleDeleteCargo}>
                         <Trash2 />
                       </Button>
                     </Tooltip>

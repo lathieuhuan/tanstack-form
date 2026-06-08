@@ -13,5 +13,6 @@
   "ACTION": {
     "ADD": "Add",
     "REMOVE": "Remove"
-  }
+  },
+  "NO_DATA": "No data"
 }

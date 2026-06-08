@@ -1,14 +1,12 @@
 {
   "ERRORS": {
-    "TOO_FEW_CARGO_ITEMS": "Please add at least one cargo"
+    "TOO_FEW_CARGO_ITEMS": "Please add at least one cargo",
+    "INCORRECT_ROUTING_LEGS": "The routing legs must have at least 2 items"
   },
   "AIR": "Air",
   "SEA": "Sea",
   "ROAD": "Road",
   "RAIL": "Rail",
-  "PICKUP": "Pickup",
-  "MAIN_TRANSIT": "Main Transit",
-  "DELIVERY": "Delivery",
   "CM": "cm",
   "IN": "in",
   "KG": "kg",
@@ -36,5 +34,8 @@
   "CARGO_EMPTY": "No cargo found",
   "NEW_CARGO": "New Cargo",
   "DIMENSIONS": "Dimensions",
-  "WEIGHT": "Weight"
+  "WEIGHT": "Weight",
+  "TYPE": "Type",
+  "LOCATION": "Location",
+  "CARRIER": "Carrier"
 }

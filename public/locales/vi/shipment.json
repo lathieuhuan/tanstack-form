@@ -1,14 +1,12 @@
 {
   "ERRORS": {
-    "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một thùng hàng"
+    "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một thùng hàng",
+    "INCORRECT_ROUTING_LEGS": "Các đoạn vận chuyển phải có ít nhất 2 mục"
   },
   "AIR": "Hàng không",
   "SEA": "Đường Biển",
   "ROAD": "Đường bộ",
   "RAIL": "Đường Sắt",
-  "PICKUP": "Nhận hàng",
-  "MAIN_TRANSIT": "Vận chuyển chính",
-  "DELIVERY": "Giao hàng",
   "CM": "cm",
   "IN": "inch",
   "KG": "kg",
@@ -36,5 +34,8 @@
   "CARGO_EMPTY": "Không tìm thấy thùng hàng nào",
   "NEW_CARGO": "Thùng hàng mới",
   "DIMENSIONS": "Kích thước",
-  "WEIGHT": "Trọng lượng"
+  "WEIGHT": "Trọng lượng",
+  "TYPE": "Loại",
+  "LOCATION": "Địa điểm",
+  "CARRIER": "Nhà vận chuyển"
 }

@@ -13,5 +13,6 @@
   "ACTION": {
     "ADD": "Thêm",
     "REMOVE": "Xóa"
-  }
+  },
+  "NO_DATA": "Không có dữ liệu"
 }

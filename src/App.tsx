@@ -1,6 +1,8 @@
-import { CreateShipment } from "./features/shipment/CreateShipment";
-import { Sidebar } from "./features/layout/Sidebar";
+import { Toaster } from "./components/Toaster";
 import { TooltipProvider } from "./components/Tooltip";
+
+import { Sidebar } from "./features/layout/Sidebar";
+import { CreateShipment } from "./features/shipment/CreateShipment";
 
 function App() {
   return (
@@ -11,6 +13,8 @@ function App() {
           <CreateShipment />
         </div>
       </div>
+
+      <Toaster richColors />
     </TooltipProvider>
   );
 }
