@@ -68,10 +68,10 @@ export function ActiveCargo() {
                   <CardTitle>{t("shipment:CARGO_TITLE", { index: activeIndex + 1 })}</CardTitle>
 
                   <div className="flex gap-2">
-                    <Button variant="primary" onClick={() => formGroup.handleSubmit()}>
+                    <Button variant="default" onClick={() => formGroup.handleSubmit()}>
                       {t("common:ACTION.ADD")}
                     </Button>
-                    <Button variant="danger" onClick={handleDeleteCargo}>
+                    <Button variant="destructive" onClick={handleDeleteCargo}>
                       {t("common:ACTION.REMOVE")}
                     </Button>
                   </div>

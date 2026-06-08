@@ -2,7 +2,7 @@ import type { AnyFieldApi } from "@tanstack/react-form";
 import type { HTMLAttributes, ReactElement } from "react";
 import { cloneElement } from "react";
 
-import { Field, FieldError, FieldLabel } from "./Field";
+import { Field, FieldError, FieldLabel } from "@/components/Field";
 import { useFieldError } from "./hooks/useFieldError";
 
 type FormFieldChildProps = HTMLAttributes<HTMLElement> & {

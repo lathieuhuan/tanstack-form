@@ -8,7 +8,7 @@ type LogButtonProps = {
 export function LogButton({ form, ...props }: LogButtonProps) {
   return (
     <Button
-      variant="default"
+      variant="secondary"
       onClick={() => console.log(form.state.values)}
       {...props}
     >

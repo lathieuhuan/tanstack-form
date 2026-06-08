@@ -1,16 +1,18 @@
 import { Select, type SelectOption } from "@/components/Select";
 import { useTranslation } from "react-i18next";
 
-const LANGUAGE_OPTIONS = [
+const LANGUAGE_OPTIONS: SelectOption<string>[] = [
   { value: "en", label: "English" },
   { value: "vi", label: "Tiếng Việt" },
-] as const satisfies SelectOption<string>[];
+];
 
 export function Sidebar() {
   const { i18n } = useTranslation();
 
-  const handleChangeLanguage = (language: string) => {
-    i18n.changeLanguage(language);
+  const handleChangeLanguage = (value: string | null) => {
+    if (!value) return;
+
+    i18n.changeLanguage(value);
   };
 
   return (
@@ -20,10 +22,9 @@ export function Sidebar() {
           <label htmlFor="app-language">Language</label>
           <Select
             id="app-language"
-            className="w-full"
             options={LANGUAGE_OPTIONS}
             value={i18n.language}
-            onChange={handleChangeLanguage}
+            onValueChange={handleChangeLanguage}
           />
         </div>
       </div>

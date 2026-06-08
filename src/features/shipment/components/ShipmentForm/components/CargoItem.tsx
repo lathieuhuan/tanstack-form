@@ -22,42 +22,86 @@ export function CargoItem({ index }: CargoItemProps) {
   const weightUnitOptions = useWeightUnitOptions();
 
   return (
-    <div className="grid grid-cols-3 gap-4">
-      <AppField
-        name={`cargoItems[${index}].description`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:DESCRIPTION")} className="col-span-2">
-            <Input />
-          </FormField>
-        )}
-      />
-      <div />
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-4">
+        <AppField
+          name={`cargoItems[${index}].description`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:DESCRIPTION")} className="col-span-2">
+              <Input />
+            </FormField>
+          )}
+        />
+        <AppField
+          name={`cargoItems[${index}].quantity`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:QUANTITY")}>
+              <InputNumber />
+            </FormField>
+          )}
+        />
 
-      <AppField
-        name={`cargoItems[${index}].quantity`}
-        children={(field) => (
-          <FormField field={field} label={t("shipment:QUANTITY")}>
-            <InputNumber />
-          </FormField>
-        )}
-      />
-      <AppField
-        name={`cargoItems[${index}].isHazardous`}
-        children={(field) => (
-          <FormField field={field}>
-            <span className="h-full flex items-center gap-2">
-              <Checkbox id={field.name} name={field.name} />
-              <label htmlFor={field.name}>{t("shipment:HAZARDOUS")}</label>
-            </span>
-          </FormField>
-        )}
-      />
+        <AppField
+          name={`cargoItems[${index}].isHazardous`}
+          children={(field) => (
+            <div className="mt-2">
+              <label className="h-full flex items-center gap-2">
+                <Checkbox
+                  id={field.name}
+                  name={field.name}
+                  checked={field.state.value}
+                  onCheckedChange={field.handleChange}
+                />
+                <span>{t("shipment:HAZARDOUS")}</span>
+              </label>
+            </div>
+          )}
+        />
+      </div>
 
-      <div className="col-span-3 h-px bg-gray-300" />
+      <fieldset>
+        <legend className="text-lg font-semibold">{t("shipment:DIMENSIONS")}</legend>
 
-      <div className="col-span-3 text-lg font-semibold">{t("shipment:DIMENSIONS")}</div>
+        <AppField
+          name={`cargoItems[${index}].dimensions.length`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:LENGTH")}>
+              <InputNumber />
+            </FormField>
+          )}
+        />
+        <AppField
+          name={`cargoItems[${index}].dimensions.width`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:WIDTH")}>
+              <InputNumber />
+            </FormField>
+          )}
+        />
+        <AppField
+          name={`cargoItems[${index}].dimensions.height`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:HEIGHT")}>
+              <InputNumber />
+            </FormField>
+          )}
+        />
 
-      <AppField
+        <AppField
+          name={`cargoItems[${index}].dimensions.unit`}
+          children={(field) => (
+            <FormField field={field} label={t("shipment:UNIT")}>
+              <Select options={dimensionUnitOptions} />
+            </FormField>
+          )}
+        />
+      </fieldset>
+
+      {/* <div className="h-px bg-gray-300" />
+
+      <div className="text-lg font-semibold">{t("shipment:DIMENSIONS")}</div> */}
+
+      {/* <AppField
         name={`cargoItems[${index}].dimensions.length`}
         children={(field) => (
           <FormField field={field} label={t("shipment:LENGTH")}>
@@ -90,7 +134,7 @@ export function CargoItem({ index }: CargoItemProps) {
           </FormField>
         )}
       />
-      <div className="col-span-2" />
+      <div className="col-span-2" /> */}
 
       <div className="col-span-3 h-px bg-gray-300" />
 
