@@ -24,7 +24,7 @@ const shipmentHeaderSchema = z.object({
 });
 
 export const cargoItemSchema = z.object({
-  // id: z.string().min(1),
+  name: z.string(),
   description: z.string().min(1),
   quantity: positiveNumberSchema,
   dimensions: dimensionsSchema,
@@ -50,6 +50,7 @@ const routingLegSchema = z.object({
 // });
 
 const formMetaSchema = z.object({
+  cargoAddedCount: z.number(),
   activeCargoIndex: z.number().min(0),
 });
 

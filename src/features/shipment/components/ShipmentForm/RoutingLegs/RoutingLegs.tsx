@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { DEFAULT_ROUTING_LEG } from "../constants";
+import { DEFAULT_ROUTING_LEG, SECTION_ID } from "../constants";
 import { useFormContext } from "../context";
 
 import { Button } from "@/components/Button";
@@ -46,7 +46,7 @@ export function RoutingLegs() {
         name="routingLegs"
         mode="array"
         children={(field) => (
-          <Card>
+          <Card id={SECTION_ID.ROUTING_LEGS}>
             <CardHeader>
               <CardTitle>{t("shipment:SHIPMENT_FORM_SECTION.ROUTING_LEGS")}</CardTitle>
 

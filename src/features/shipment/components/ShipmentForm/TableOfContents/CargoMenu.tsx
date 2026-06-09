@@ -1,58 +1,64 @@
-import { useFormGroup } from "@tanstack/react-form";
-import { useRef } from "react";
+import { useFormGroup, useStore } from "@tanstack/react-form";
+import { TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { SECTION_ID } from "../constants";
 import { useFormMeta } from "../hooks/useFormMeta";
 
-import { ContentLink } from "./ContentLink";
+import { ContentItem } from "./ContentItem";
 
-export function CargoMenu() {
+type CargoMenuProps = {
+  onClickCargo: () => void;
+};
+
+export function CargoMenu({ onClickCargo }: CargoMenuProps) {
   const { t } = useTranslation(["shipment"]);
 
   const { state: activeCargoIndex, form, setMeta } = useFormMeta((meta) => meta.activeCargoIndex);
-  const { AppField } = form;
+  const { FormGroup } = form;
 
-  const newCargoIndex = useRef(-1);
+  const cargoCount = useStore(form.store, (state) => state.values.cargoItems.length);
 
-  const group = useFormGroup({
+  const prevCargo = useFormGroup({
     form,
     name: `cargoItems[${activeCargoIndex}]`,
-    onGroupSubmit: () => {
-      setMeta("activeCargoIndex", newCargoIndex.current);
-    },
   });
 
   const handleClickCargo = (index: number) => {
-    group.handleSubmit();
-    newCargoIndex.current = index;
+    prevCargo.handleSubmit();
+    setMeta("activeCargoIndex", index);
+    onClickCargo();
   };
 
   return (
     <div>
-      <ContentLink href={SECTION_ID.CARGO} className="font-semibold">
+      <ContentItem className="font-semibold" onClick={onClickCargo}>
         {t("shipment:CARGOS")}
-      </ContentLink>
+      </ContentItem>
 
-      <AppField
-        name="cargoItems"
-        mode="array"
-        children={(field) => (
-          <ul className="mt-1 pl-6 space-y-1 text-sm">
-            {field.state.value.map((cargo, index) => (
-              <li key={index}>
-                <ContentLink
-                  href={SECTION_ID.CARGO}
-                  onClick={() => handleClickCargo(index)}
-                  active={index === activeCargoIndex}
-                >
-                  {cargo.description || t("shipment:NEW_CARGO")}
-                </ContentLink>
-              </li>
-            ))}
-          </ul>
-        )}
-      />
+      <ul className="mt-1 pl-6 space-y-1 text-sm">
+        {Array.from({ length: cargoCount }).map((_, index) => (
+          <li key={index}>
+            <FormGroup name={`cargoItems[${index}]`}>
+              {({ state: { meta, value: cargo } }) => {
+                const showError = !meta.isValid && meta.isTouched;
+
+                return (
+                  <ContentItem
+                    className="flex items-center gap-1"
+                    active={index === activeCargoIndex}
+                    invalid={showError}
+                    onClick={() => handleClickCargo(index)}
+                  >
+                    <span>{cargo.description || cargo.name || t("shipment:NEW_CARGO")}</span>
+
+                    {showError && <TriangleAlert className="size-4 shrink-0" />}
+                  </ContentItem>
+                );
+              }}
+            </FormGroup>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

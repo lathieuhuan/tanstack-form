@@ -1,20 +1,20 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { DEFAULT_CARGO_ITEM, SECTION_ID } from "./constants";
-import { useFormMeta } from "./hooks/useFormMeta";
-import { cargoItemSchema } from "./schema";
+import { DEFAULT_CARGO_ITEM, SECTION_ID } from "../constants";
+import { useFormMeta } from "../hooks/useFormMeta";
 
 import { Button } from "@/components/Button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/Card";
 import { FormError } from "@/components/form";
 import { Tooltip } from "@/components/Tooltip";
-import { CargoItem } from "./components/CargoItem";
+import { CargoItem } from "../components/CargoItem";
+import { AddMoreButton } from "./AddMoreButton";
 
 export function ActiveCargo() {
   const { t } = useTranslation(["shipment", "common"]);
   const { state: activeIndex, form, setMeta } = useFormMeta((meta) => meta.activeCargoIndex);
-  const { AppField, FormGroup } = form;
+  const { AppField, getFieldValue } = form;
 
   const noCargoSelected = activeIndex === -1;
 
@@ -24,8 +24,15 @@ export function ActiveCargo() {
         const cargoCount = field.state.value.length;
 
         const handleAddCargo = () => {
-          field.pushValue(DEFAULT_CARGO_ITEM);
+          const cargoAddedCount = getFieldValue("formMeta.cargoAddedCount") + 1;
+
+          field.pushValue({
+            ...DEFAULT_CARGO_ITEM,
+            name: `Cargo ${cargoAddedCount}`,
+          });
+
           setMeta("activeCargoIndex", cargoCount);
+          setMeta("cargoAddedCount", cargoAddedCount);
         };
 
         const handleDeleteCargo = () => {
@@ -58,41 +65,25 @@ export function ActiveCargo() {
         }
 
         return (
-          <FormGroup
-            name={`cargoItems[${activeIndex}]`}
-            validators={{ onChange: cargoItemSchema }}
-            onGroupSubmit={handleAddCargo}
-          >
-            {(formGroup) => (
-              <Card id={SECTION_ID.CARGO}>
-                <CardHeader className="flex justify-between items-center">
-                  <CardTitle>{t("shipment:CARGO_TITLE", { index: activeIndex + 1 })}</CardTitle>
+          <Card id={SECTION_ID.CARGO}>
+            <CardHeader className="flex justify-between items-center">
+              <CardTitle>{t("shipment:CARGO_TITLE", { index: activeIndex + 1 })}</CardTitle>
 
-                  <CardAction className="flex gap-2">
-                    <Tooltip title={t("common:ACTION.ADD")}>
-                      <Button
-                        variant="default"
-                        size="icon-sm"
-                        onClick={() => formGroup.handleSubmit()}
-                      >
-                        <Plus />
-                      </Button>
-                    </Tooltip>
+              <CardAction className="flex gap-2">
+                <AddMoreButton activeCargoIndex={activeIndex} onAddCargo={handleAddCargo} />
 
-                    <Tooltip title={t("common:ACTION.REMOVE")}>
-                      <Button variant="destructive" size="icon-sm" onClick={handleDeleteCargo}>
-                        <Trash2 />
-                      </Button>
-                    </Tooltip>
-                  </CardAction>
-                </CardHeader>
+                <Tooltip title={t("common:ACTION.REMOVE")}>
+                  <Button variant="destructive" size="icon-sm" onClick={handleDeleteCargo}>
+                    <Trash2 />
+                  </Button>
+                </Tooltip>
+              </CardAction>
+            </CardHeader>
 
-                <CardContent>
-                  <CargoItem index={activeIndex} />
-                </CardContent>
-              </Card>
-            )}
-          </FormGroup>
+            <CardContent>
+              <CargoItem index={activeIndex} />
+            </CardContent>
+          </Card>
         );
       }}
     </AppField>

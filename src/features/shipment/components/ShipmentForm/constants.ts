@@ -29,6 +29,7 @@ export enum EIncoterms {
 export const SECTION_ID = {
   HEADER: "shipment-header",
   CARGO: "shipment-cargo",
+  ROUTING_LEGS: "shipment-routing-legs",
 };
 
 export const ERRORS = {
@@ -37,6 +38,7 @@ export const ERRORS = {
 } as const satisfies Record<string, ParseKeys<["shipment"]>>;
 
 export const DEFAULT_CARGO_ITEM: CargoItemType = {
+  name: "Cargo 1",
   description: "",
   quantity: null,
   dimensions: {
@@ -59,6 +61,7 @@ export const DEFAULT_ROUTING_LEG: RoutingLegType = {
 
 export const DEFAULT_VALUES: FormInputs = {
   formMeta: {
+    cargoAddedCount: 1,
     activeCargoIndex: 0,
   },
   header: {

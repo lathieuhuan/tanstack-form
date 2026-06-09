@@ -1,4 +1,5 @@
 import { Trash2 } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { EModeOfTransport } from "../constants";
@@ -34,8 +35,16 @@ export function RoutingLeg({
   const { t } = useTranslation(["shipment", "common"]);
   const { AppField, Subscribe } = useFormContext();
 
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (index !== 0) {
+      ref.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
   return (
-    <TimelineItem>
+    <TimelineItem ref={ref}>
       <TimelineEvent>
         <EventHeader className="flex justify-between items-center">
           <EventTitle>{t("shipment:ROUTING_LEG_TITLE", { index: index + 1 })}</EventTitle>
