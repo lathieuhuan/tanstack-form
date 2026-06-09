@@ -8,7 +8,7 @@ function Timeline({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-interface TimelineItemProps extends React.ComponentProps<"div"> {
+export interface TimelineItemProps extends React.ComponentProps<"div"> {
   dot?: React.ReactNode;
 }
 
@@ -19,9 +19,10 @@ function TimelineItem({ className, dot = <TimelineDot />, ...props }: TimelineIt
       className={cn("group/timeline-item relative grid grid-cols-[24px_1fr] gap-x-3", className)}
       {...props}
     >
-      <div className="relative flex flex-col items-center">
+      <div className="relative flex flex-col items-center gap-2">
+        <TimelineLine className="h-3.5" />
         {dot}
-        <TimelineLine />
+        <TimelineLine className="grow" />
       </div>
       <div className="flex min-w-0 flex-col pb-6 group-last/timeline-item:pb-0">
         {props.children}
@@ -35,7 +36,7 @@ function TimelineDot({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="timeline-dot"
       className={cn(
-        "relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full bg-primary ring-2 ring-background",
+        "relative z-10 size-3 shrink-0 rounded-full bg-primary ring-2 ring-background",
         className,
       )}
       {...props}
@@ -47,7 +48,7 @@ function TimelineLine({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="timeline-line"
-      className={cn("mt-1.5 w-px grow bg-border group-last/timeline-item:hidden", className)}
+      className={cn("w-px bg-border group-last/timeline-item:hidden", className)}
       {...props}
     />
   );

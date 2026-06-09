@@ -1,7 +1,10 @@
 {
   "ERRORS": {
-    "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một thùng hàng",
+    "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một kiện hàng",
     "INCORRECT_ROUTING_LEGS": "Các đoạn vận chuyển phải có ít nhất 2 mục"
+  },
+  "ALERTS": {
+    "COMPLETE_ROUTING_LEG_NO_FIRST": "Vui lòng hoàn thành đoạn vận chuyển #{{index}} trước"
   },
   "AIR": "Hàng không",
   "SEA": "Đường Biển",
@@ -14,6 +17,7 @@
   "SHIPMENT_FORM_SECTION": {
     "HEADER": "Thông tin chung",
     "CARGO": "Hàng hóa",
+    "ROUTING_LEGS": "Các đoạn vận chuyển",
     "TABLE_OF_CONTENTS": "Mục lục"
   },
   "CARGOS": "Danh sách hàng",
@@ -30,12 +34,19 @@
   "UNIT": "Đơn vị",
   "VALUE": "Giá trị",
   "CARGO_TITLE": "Thùng hàng #{{index}}",
-  "CARGO_SELECT_PROMPT": "Chọn một thùng hàng ở cạnh bên",
-  "CARGO_EMPTY": "Không tìm thấy thùng hàng nào",
+  "CARGO_SELECT_PROMPT": "Chọn một kiện hàng ở cạnh bên",
+  "CARGO_EMPTY": "Không tìm thấy kiện hàng nào",
   "NEW_CARGO": "Thùng hàng mới",
   "DIMENSIONS": "Kích thước",
   "WEIGHT": "Trọng lượng",
   "TYPE": "Loại",
   "LOCATION": "Địa điểm",
-  "CARRIER": "Nhà vận chuyển"
+  "CARRIER": "Nhà vận chuyển",
+  "ROUTING_LEG_TITLE": "#{{index}}",
+  "REMOVE_ROUTING_LEG_DIALOG": {
+    "TITLE": "Cảnh báo: Xóa đoạn vận chuyển",
+    "DESCRIPTION": "Xóa đoạn vận chuyển này sẽ xóa tất cả các đoạn vận chuyển phía sau. Hành động này không thể hoàn tác.",
+    "PROCEED": "Tiếp tục",
+    "SUCCESS_MESSAGE": "Đoạn vận chuyển đã được xóa thành công"
+  }
 }

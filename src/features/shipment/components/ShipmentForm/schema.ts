@@ -51,7 +51,6 @@ const routingLegSchema = z.object({
 
 const formMetaSchema = z.object({
   activeCargoIndex: z.number().min(0),
-  currentRoutingLegIndex: z.number().min(0),
 });
 
 export const schema = z.object({

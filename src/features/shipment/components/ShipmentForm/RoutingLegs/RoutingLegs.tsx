@@ -1,10 +1,10 @@
 import { useStore } from "@tanstack/react-form";
-import { Plus } from "lucide-react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { DEFAULT_ROUTING_LEG } from "../constants";
-import { useFormMeta } from "../hooks/useFormMeta";
+import { useFormContext } from "../context";
 
 import { Button } from "@/components/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/Card";
@@ -19,13 +19,14 @@ import {
 } from "@/components/Dialog";
 import { FormError } from "@/components/form";
 import { Timeline, TimelineItem } from "@/components/Timeline";
+import { AddLegButton } from "./AddLegButton";
 import { RoutingLeg } from "./RoutingLeg";
 
 export function RoutingLegs() {
-  const { state: currentIndex, setMeta, form } = useFormMeta((meta) => meta.currentRoutingLegIndex);
-  const { AppField, FormGroup, setFieldValue } = form;
+  const { t } = useTranslation(["shipment", "common"]);
+  const { AppField, setFieldValue, store } = useFormContext();
 
-  const modeOfTransport = useStore(form.store, (state) => state.values.header.modeOfTransport);
+  const modeOfTransport = useStore(store, (state) => state.values.header.modeOfTransport);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const removedIndex = useRef(-1);
@@ -34,6 +35,9 @@ export function RoutingLegs() {
     if (removedIndex.current === -1) return;
 
     setFieldValue("routingLegs", (legs) => legs.slice(0, removedIndex.current));
+    setDialogOpen(false);
+
+    toast.success(t("shipment:REMOVE_ROUTING_LEG_DIALOG.SUCCESS_MESSAGE"));
   };
 
   return (
@@ -44,7 +48,7 @@ export function RoutingLegs() {
         children={(field) => (
           <Card>
             <CardHeader>
-              <CardTitle>Routing Legs</CardTitle>
+              <CardTitle>{t("shipment:SHIPMENT_FORM_SECTION.ROUTING_LEGS")}</CardTitle>
 
               {field.state.meta.isTouched && !field.state.meta.isValid && (
                 <CardDescription>
@@ -60,7 +64,7 @@ export function RoutingLegs() {
                     key={index}
                     index={index}
                     modeOfTransport={modeOfTransport}
-                    removable={array.length > 1}
+                    removable={index !== 0 && array.length > 1}
                     onRequestRemove={() => {
                       if (index === array.length - 1) {
                         field.removeValue(index);
@@ -73,26 +77,14 @@ export function RoutingLegs() {
                   />
                 ))}
 
-                <FormGroup
-                  name={`routingLegs[${currentIndex}]`}
-                  onGroupSubmit={() => {
-                    field.pushValue(DEFAULT_ROUTING_LEG);
-                    setMeta("currentRoutingLegIndex", currentIndex + 1);
-                  }}
-                  onGroupSubmitInvalid={() => {
-                    toast.warning("Please complete the previous routing leg");
-                  }}
-                >
-                  {(currentLeg) => (
-                    <TimelineItem
-                      dot={
-                        <Button size="icon-xs" onClick={currentLeg.handleSubmit}>
-                          <Plus />
-                        </Button>
-                      }
+                <TimelineItem
+                  dot={
+                    <AddLegButton
+                      latestIndex={field.state.value.length - 1}
+                      onAddLeg={() => field.pushValue(DEFAULT_ROUTING_LEG)}
                     />
-                  )}
-                </FormGroup>
+                  }
+                />
               </Timeline>
             </CardContent>
           </Card>
@@ -102,17 +94,17 @@ export function RoutingLegs() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Caution: Remove Routing Leg</DialogTitle>
+            <DialogTitle>{t("shipment:REMOVE_ROUTING_LEG_DIALOG.TITLE")}</DialogTitle>
             <DialogDescription>
-              Remove this routing leg will remove all routing legs come after it. This action is
-              irreversible.
+              {t("shipment:REMOVE_ROUTING_LEG_DIALOG.DESCRIPTION")}
             </DialogDescription>
           </DialogHeader>
 
           <DialogFooter>
-            <DialogClose render={<Button variant="outline">Cancel</Button>} />
+            <DialogClose render={<Button variant="outline">{t("common:ACTION.CANCEL")}</Button>} />
+
             <Button variant="destructive" onClick={handleRemoveRoutingLeg}>
-              Proceed
+              {t("shipment:REMOVE_ROUTING_LEG_DIALOG.PROCEED")}
             </Button>
           </DialogFooter>
         </DialogContent>

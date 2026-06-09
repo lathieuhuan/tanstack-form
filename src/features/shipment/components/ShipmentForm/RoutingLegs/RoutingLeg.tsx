@@ -38,7 +38,7 @@ export function RoutingLeg({
     <TimelineItem>
       <TimelineEvent>
         <EventHeader className="flex justify-between items-center">
-          <EventTitle>#{index + 1}</EventTitle>
+          <EventTitle>{t("shipment:ROUTING_LEG_TITLE", { index: index + 1 })}</EventTitle>
 
           <EventAction>
             <Tooltip title={t("common:ACTION.REMOVE")}>

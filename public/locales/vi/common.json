@@ -12,6 +12,7 @@
   },
   "ACTION": {
     "ADD": "Thêm",
+    "CANCEL": "Hủy",
     "REMOVE": "Xóa"
   },
   "NO_DATA": "Không có dữ liệu"

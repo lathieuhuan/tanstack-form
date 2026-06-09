@@ -3,6 +3,9 @@
     "TOO_FEW_CARGO_ITEMS": "Please add at least one cargo",
     "INCORRECT_ROUTING_LEGS": "The routing legs must have at least 2 items"
   },
+  "ALERTS": {
+    "COMPLETE_ROUTING_LEG_NO_FIRST": "Please complete the routing leg #{{index}} first"
+  },
   "AIR": "Air",
   "SEA": "Sea",
   "ROAD": "Road",
@@ -14,6 +17,7 @@
   "SHIPMENT_FORM_SECTION": {
     "HEADER": "Header",
     "CARGO": "Cargo",
+    "ROUTING_LEGS": "Routing Legs",
     "TABLE_OF_CONTENTS": "Table of Contents"
   },
   "CARGOS": "Cargos",
@@ -37,5 +41,12 @@
   "WEIGHT": "Weight",
   "TYPE": "Type",
   "LOCATION": "Location",
-  "CARRIER": "Carrier"
+  "CARRIER": "Carrier",
+  "ROUTING_LEG_TITLE": "#{{index}}",
+  "REMOVE_ROUTING_LEG_DIALOG": {
+    "TITLE": "Caution: Remove Routing Leg",
+    "DESCRIPTION": "Removing this routing leg will remove all routing legs that come after it. This action is irreversible.",
+    "PROCEED": "Proceed",
+    "SUCCESS_MESSAGE": "Routing leg removed successfully"
+  }
 }

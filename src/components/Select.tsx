@@ -209,7 +209,7 @@ function Select<T extends SelectValue, M extends boolean | undefined = false>({
       <SelectTrigger className={cn("w-full", classNames?.trigger)}>
         <SelectValue placeholder={t("SELECT")} />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false}>
+      <SelectContent alignItemWithTrigger={false} className="max-h-64">
         {options?.map((option) => (
           <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
             {option.label}

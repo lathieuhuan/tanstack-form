@@ -60,7 +60,6 @@ export const DEFAULT_ROUTING_LEG: RoutingLegType = {
 export const DEFAULT_VALUES: FormInputs = {
   formMeta: {
     activeCargoIndex: 0,
-    currentRoutingLegIndex: 0,
   },
   header: {
     referenceId: "",
