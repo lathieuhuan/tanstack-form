@@ -1,9 +1,11 @@
-import { useFormGroup, useStore } from "@tanstack/react-form";
-import { TriangleAlert } from "lucide-react";
+import { Plus, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { useFormMeta } from "../hooks/useFormMeta";
+import { useFormContext } from "../context";
 
+import { Button } from "@/components/Button";
+import { Tooltip } from "@/components/Tooltip";
+import { CargoItemsField } from "../components/CargoItemsField";
 import { ContentItem } from "./ContentItem";
 
 type CargoMenuProps = {
@@ -11,54 +13,55 @@ type CargoMenuProps = {
 };
 
 export function CargoMenu({ onClickCargo }: CargoMenuProps) {
-  const { t } = useTranslation(["shipment"]);
-
-  const { state: activeCargoIndex, form, setMeta } = useFormMeta((meta) => meta.activeCargoIndex);
-  const { FormGroup } = form;
-
-  const cargoCount = useStore(form.store, (state) => state.values.cargoItems.length);
-
-  const prevCargo = useFormGroup({
-    form,
-    name: `cargoItems[${activeCargoIndex}]`,
-  });
-
-  const handleClickCargo = (index: number) => {
-    prevCargo.handleSubmit();
-    setMeta("activeCargoIndex", index);
-    onClickCargo();
-  };
+  const { t } = useTranslation(["common", "shipment"]);
+  const { FormGroup } = useFormContext();
 
   return (
-    <div>
-      <ContentItem className="font-semibold" onClick={onClickCargo}>
-        {t("shipment:CARGOS")}
-      </ContentItem>
+    <CargoItemsField>
+      {(field, { activeIndex }, { addCargo, switchCargo, isCargoVisited }) => (
+        <div>
+          <div className="flex items-center gap-2">
+            <ContentItem className="w-fit font-semibold" onClick={onClickCargo}>
+              {t("shipment:CARGOS")}
+            </ContentItem>
 
-      <ul className="mt-1 pl-6 space-y-1 text-sm">
-        {Array.from({ length: cargoCount }).map((_, index) => (
-          <li key={index}>
-            <FormGroup name={`cargoItems[${index}]`}>
-              {({ state: { meta, value: cargo } }) => {
-                const showError = !meta.isValid && meta.isTouched;
+            <Tooltip title={t("common:ACTION.ADD")}>
+              <Button variant="default" size="icon-xs" onClick={addCargo}>
+                <Plus />
+              </Button>
+            </Tooltip>
+          </div>
 
-                return (
-                  <ContentItem
-                    className="flex items-center gap-1"
-                    active={index === activeCargoIndex}
-                    invalid={showError}
-                    onClick={() => handleClickCargo(index)}
-                  >
-                    <span>{cargo.description || cargo.name || t("shipment:NEW_CARGO")}</span>
+          <ul className="mt-1 pl-6 space-y-1 text-sm">
+            {field.state.value.map((_, index) => (
+              <li key={index}>
+                <FormGroup name={`cargoItems[${index}]`}>
+                  {({ state: { meta, value: cargo } }) => {
+                    const showError = !meta.isValid && isCargoVisited(index);
 
-                    {showError && <TriangleAlert className="size-4 shrink-0" />}
-                  </ContentItem>
-                );
-              }}
-            </FormGroup>
-          </li>
-        ))}
-      </ul>
-    </div>
+                    return (
+                      <ContentItem
+                        className="flex items-center gap-1"
+                        active={index === activeIndex}
+                        invalid={showError}
+                        onClick={() => switchCargo(index)}
+                      >
+                        <span>
+                          {cargo.description ||
+                            `${t("shipment:CARGO")} ${cargo.id}` ||
+                            t("shipment:NEW_CARGO")}
+                        </span>
+
+                        {showError && <TriangleAlert className="size-4 shrink-0" />}
+                      </ContentItem>
+                    );
+                  }}
+                </FormGroup>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </CargoItemsField>
   );
 }

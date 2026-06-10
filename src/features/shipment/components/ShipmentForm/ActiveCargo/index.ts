@@ -1,1 +1,1 @@
-export * from "./ActiveCargo";
+export * from "../ActiveCargo";

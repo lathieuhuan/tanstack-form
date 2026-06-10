@@ -1,46 +1,22 @@
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { DEFAULT_CARGO_ITEM, SECTION_ID } from "../constants";
-import { useFormMeta } from "../hooks/useFormMeta";
+import { SECTION_ID } from "./constants";
 
 import { Button } from "@/components/Button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/Card";
 import { FormError } from "@/components/form";
 import { Tooltip } from "@/components/Tooltip";
-import { CargoItem } from "../components/CargoItem";
-import { AddMoreButton } from "./AddMoreButton";
+import { CargoItem } from "./components/CargoItem";
+import { CargoItemsField } from "./components/CargoItemsField";
 
 export function ActiveCargo() {
   const { t } = useTranslation(["shipment", "common"]);
-  const { state: activeIndex, form, setMeta } = useFormMeta((meta) => meta.activeCargoIndex);
-  const { AppField, getFieldValue } = form;
-
-  const noCargoSelected = activeIndex === -1;
 
   return (
-    <AppField name="cargoItems" mode="array">
-      {(field) => {
-        const cargoCount = field.state.value.length;
-
-        const handleAddCargo = () => {
-          const cargoAddedCount = getFieldValue("formMeta.cargoAddedCount") + 1;
-
-          field.pushValue({
-            ...DEFAULT_CARGO_ITEM,
-            name: `Cargo ${cargoAddedCount}`,
-          });
-
-          setMeta("activeCargoIndex", cargoCount);
-          setMeta("cargoAddedCount", cargoAddedCount);
-        };
-
-        const handleDeleteCargo = () => {
-          const newIndex = Math.max(0, Math.min(activeIndex, cargoCount - 2));
-
-          field.removeValue(activeIndex);
-          setMeta("activeCargoIndex", newIndex);
-        };
+    <CargoItemsField>
+      {(field, { activeIndex, cargoCount }, { addCargo, removeCargo }) => {
+        const noCargoSelected = activeIndex === -1;
 
         if (cargoCount === 0 || noCargoSelected) {
           return (
@@ -54,7 +30,7 @@ export function ActiveCargo() {
                   {noCargoSelected ? t("shipment:CARGO_SELECT_PROMPT") : t("shipment:CARGO_EMPTY")}
                 </p>
 
-                <Button hidden={noCargoSelected} onClick={handleAddCargo}>
+                <Button hidden={noCargoSelected} onClick={addCargo}>
                   {t("common:ACTION.ADD")}
                 </Button>
 
@@ -67,13 +43,17 @@ export function ActiveCargo() {
         return (
           <Card id={SECTION_ID.CARGO}>
             <CardHeader className="flex justify-between items-center">
-              <CardTitle>{t("shipment:CARGO_TITLE", { index: activeIndex + 1 })}</CardTitle>
+              <CardTitle>
+                {t("shipment:CARGO")} {field.state.value.at(activeIndex)?.id}
+              </CardTitle>
 
               <CardAction className="flex gap-2">
-                <AddMoreButton activeCargoIndex={activeIndex} onAddCargo={handleAddCargo} />
-
                 <Tooltip title={t("common:ACTION.REMOVE")}>
-                  <Button variant="destructive" size="icon-sm" onClick={handleDeleteCargo}>
+                  <Button
+                    variant="destructive"
+                    size="icon-sm"
+                    onClick={() => removeCargo(activeIndex)}
+                  >
                     <Trash2 />
                   </Button>
                 </Tooltip>
@@ -86,6 +66,6 @@ export function ActiveCargo() {
           </Card>
         );
       }}
-    </AppField>
+    </CargoItemsField>
   );
 }

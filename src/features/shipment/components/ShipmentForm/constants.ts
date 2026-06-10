@@ -1,5 +1,5 @@
 import type { ParseKeys } from "i18next";
-import { type CargoItemType, type FormInputs, type RoutingLegType } from "./schema";
+import { type CargoItemType, type ShipmentFormInputs, type RoutingLegType } from "./schema";
 
 export enum EModeOfTransport {
   AIR = "AIR",
@@ -35,10 +35,11 @@ export const SECTION_ID = {
 export const ERRORS = {
   TOO_FEW_CARGO_ITEMS: "shipment:ERRORS.TOO_FEW_CARGO_ITEMS",
   INCORRECT_ROUTING_LEGS: "shipment:ERRORS.INCORRECT_ROUTING_LEGS",
+  HAZARDOUS_DECLARATION_REQUIRED: "shipment:ERRORS.HAZARDOUS_DECLARATION_REQUIRED",
 } as const satisfies Record<string, ParseKeys<["shipment"]>>;
 
 export const DEFAULT_CARGO_ITEM: CargoItemType = {
-  name: "Cargo 1",
+  id: "1",
   description: "",
   quantity: null,
   dimensions: {
@@ -59,10 +60,11 @@ export const DEFAULT_ROUTING_LEG: RoutingLegType = {
   carrier: "",
 };
 
-export const DEFAULT_VALUES: FormInputs = {
-  formMeta: {
-    cargoAddedCount: 1,
-    activeCargoIndex: 0,
+export const DEFAULT_VALUES: ShipmentFormInputs = {
+  cargoItemsMeta: {
+    visitedIds: [],
+    nextIdNumber: 1,
+    activeIndex: 0,
   },
   header: {
     referenceId: "",

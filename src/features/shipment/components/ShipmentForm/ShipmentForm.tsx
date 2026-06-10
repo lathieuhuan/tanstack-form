@@ -1,4 +1,4 @@
-import type { CargoItemType, FormValues } from "./schema";
+import type { ShipmentFormValues } from "./schema";
 import { schema } from "./schema";
 
 import { formOpts, useForm } from "./context";
@@ -12,7 +12,7 @@ import { RoutingLegs } from "./RoutingLegs";
 import { TableOfContents } from "./TableOfContents";
 
 type ShipmentFormProps = {
-  onSubmit?: (values: FormValues) => void;
+  onSubmit?: (values: ShipmentFormValues) => void;
 };
 
 export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
@@ -29,11 +29,7 @@ export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
     },
   });
 
-  const { AppForm, Subscribe, SubmitButton } = form;
-
-  const isHazardous = (cargoItems: CargoItemType[]) => {
-    return cargoItems.some((cargo) => cargo.isHazardous);
-  };
+  const { AppForm, SubmitButton } = form;
 
   return (
     <AppForm>
@@ -48,12 +44,7 @@ export function ShipmentForm({ onSubmit }: ShipmentFormProps) {
 
         <div className="pt-4 w-72 shrink-0 sticky top-0 space-y-4">
           <TableOfContents />
-
-          <Subscribe selector={(state) => isHazardous(state.values.cargoItems)}>
-            {(isHazardous) => {
-              return isHazardous ? <HazardousDeclaration /> : null;
-            }}
-          </Subscribe>
+          <HazardousDeclaration />
 
           <div className="flex justify-end gap-2">
             <LogButton form={form} />

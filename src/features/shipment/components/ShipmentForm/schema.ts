@@ -24,7 +24,7 @@ const shipmentHeaderSchema = z.object({
 });
 
 export const cargoItemSchema = z.object({
-  name: z.string(),
+  id: z.string(),
   description: z.string().min(1),
   quantity: positiveNumberSchema,
   dimensions: dimensionsSchema,
@@ -43,35 +43,41 @@ const routingLegSchema = z.object({
   carrier: z.string().min(1),
 });
 
-// const totalsSchema = z.object({
-//   totalActualWeight: z.number().min(0),
-//   totalVolume: z.number().min(0),
-//   chargeableWeight: z.number().min(0),
-// });
-
-const formMetaSchema = z.object({
-  cargoAddedCount: z.number(),
-  activeCargoIndex: z.number().min(0),
+const cargoItemsMeta = z.object({
+  visitedIds: z.array(z.string()),
+  /** util for generating new cargo item id */
+  nextIdNumber: z.number(),
+  activeIndex: z.number().min(0),
 });
 
-export const schema = z.object({
-  formMeta: formMetaSchema,
-  header: shipmentHeaderSchema,
-  cargoItems: z.array(cargoItemSchema).min(1, {
-    error: customZodMessage(ERRORS.TOO_FEW_CARGO_ITEMS),
-  }),
-  hazardousDeclaration: hazardousDeclarationSchema.nullable(),
-  routingLegs: z.array(routingLegSchema).min(2, {
-    error: customZodMessage(ERRORS.INCORRECT_ROUTING_LEGS),
-  }),
-});
+export const schema = z
+  .object({
+    header: shipmentHeaderSchema,
+    cargoItemsMeta,
+    cargoItems: z.array(cargoItemSchema).min(1, {
+      error: customZodMessage(ERRORS.TOO_FEW_CARGO_ITEMS),
+    }),
+    hazardousDeclaration: hazardousDeclarationSchema.nullable(),
+    routingLegs: z.array(routingLegSchema).min(2, {
+      error: customZodMessage(ERRORS.INCORRECT_ROUTING_LEGS),
+    }),
+  })
+  .superRefine(({ cargoItems, hazardousDeclaration }, ctx) => {
+    if (cargoItems.some((cargo) => cargo.isHazardous) && hazardousDeclaration == null) {
+      ctx.addIssue({
+        code: "custom",
+        message: customZodMessage(ERRORS.HAZARDOUS_DECLARATION_REQUIRED),
+        path: ["hazardousDeclaration"],
+      });
+    }
+  });
 
-export type FormMeta = z.infer<typeof formMetaSchema>;
+export type CargoItemsMeta = z.infer<typeof cargoItemsMeta>;
 
 export type CargoItemType = z.input<typeof cargoItemSchema>;
 
 export type RoutingLegType = z.input<typeof routingLegSchema>;
 
-export type FormInputs = z.input<typeof schema>;
+export type ShipmentFormInputs = z.input<typeof schema>;
 
-export type FormValues = z.output<typeof schema>;
+export type ShipmentFormValues = z.output<typeof schema>;

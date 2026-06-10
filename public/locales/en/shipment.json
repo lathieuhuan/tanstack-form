@@ -1,7 +1,8 @@
 {
   "ERRORS": {
     "TOO_FEW_CARGO_ITEMS": "Please add at least one cargo",
-    "INCORRECT_ROUTING_LEGS": "The routing legs must have at least 2 items"
+    "INCORRECT_ROUTING_LEGS": "The routing legs must have at least 2 items",
+    "HAZARDOUS_DECLARATION_REQUIRED": "Hazardous declaration is required for hazardous cargo"
   },
   "ALERTS": {
     "COMPLETE_ROUTING_LEG_NO_FIRST": "Please complete the routing leg #{{index}} first"
@@ -18,10 +19,11 @@
     "HEADER": "Header",
     "CARGO": "Cargo",
     "ROUTING_LEGS": "Routing Legs",
-    "TABLE_OF_CONTENTS": "Table of Contents"
+    "TABLE_OF_CONTENTS": "Table of Contents",
+    "HAZARDOUS_DECLARATION": "Hazardous Declaration"
   },
+  "CARGO": "Cargo",
   "CARGOS": "Cargos",
-  "HAZARDOUS_DECLARATION": "Hazardous Declaration",
   "REFERENCE_ID": "Reference ID",
   "MODE_OF_TRANSPORT": "Mode of Transport",
   "INCOTERMS": "Incoterms",

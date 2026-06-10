@@ -1,7 +1,8 @@
 {
   "ERRORS": {
     "TOO_FEW_CARGO_ITEMS": "Vui lòng thêm ít nhất một kiện hàng",
-    "INCORRECT_ROUTING_LEGS": "Các đoạn vận chuyển phải có ít nhất 2 mục"
+    "INCORRECT_ROUTING_LEGS": "Các đoạn vận chuyển phải có ít nhất 2 mục",
+    "HAZARDOUS_DECLARATION_REQUIRED": "Vui lòng nhập thông tin Khai báo hàng nguy hiểm"
   },
   "ALERTS": {
     "COMPLETE_ROUTING_LEG_NO_FIRST": "Vui lòng hoàn thành đoạn vận chuyển #{{index}} trước"
@@ -18,10 +19,11 @@
     "HEADER": "Thông tin chung",
     "CARGO": "Hàng hóa",
     "ROUTING_LEGS": "Các đoạn vận chuyển",
-    "TABLE_OF_CONTENTS": "Mục lục"
+    "TABLE_OF_CONTENTS": "Mục lục",
+    "HAZARDOUS_DECLARATION": "Khai báo hàng nguy hiểm"
   },
+  "CARGO": "Kiện hàng",
   "CARGOS": "Danh sách hàng",
-  "HAZARDOUS_DECLARATION": "Khai báo hàng nguy hiểm",
   "REFERENCE_ID": "Mã tham chiếu",
   "MODE_OF_TRANSPORT": "Phương thức vận chuyển",
   "INCOTERMS": "Điều khoản Incoterms",
