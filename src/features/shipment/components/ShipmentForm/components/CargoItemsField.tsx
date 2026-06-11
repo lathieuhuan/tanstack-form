@@ -58,6 +58,8 @@ export function CargoItemsField({ mode = "array", children }: CargoItemsFieldPro
   const meta = useStore(store, (state) => state.values.cargoItemsMeta);
   const { activeIndex } = meta;
 
+  // No API to imperatively validate a form group so we use this hook.
+  // Caution: it causes re-render on every state (value & meta) changes of the group.
   const activeCargo = useFormGroup({
     form,
     name: `cargoItems[${activeIndex}]`,
@@ -80,21 +82,23 @@ export function CargoItemsField({ mode = "array", children }: CargoItemsFieldPro
           setFieldValue("cargoItemsMeta", (prev) => ({
             ...prev,
             activeIndex: cargoItems.length,
-            nextIdNumber: newIdNumber,
             visitedIds: currentId !== undefined ? [...prev.visitedIds, currentId] : prev.visitedIds,
+            nextIdNumber: newIdNumber,
           }));
 
           activeCargo.handleSubmit();
         };
 
         const removeCargo = (index: number) => {
+          const removedId = cargoItems.at(index)?.id;
           const newActiveIndex = Math.max(0, Math.min(activeIndex, cargoItems.length - 2));
 
-          field.removeValue(index);
+          field.removeValue(index, { dontValidate: true });
 
           setFieldValue("cargoItemsMeta", (prev) => ({
             ...prev,
             activeIndex: newActiveIndex,
+            visitedIds: prev.visitedIds.filter((id) => id !== removedId),
           }));
         };
 
