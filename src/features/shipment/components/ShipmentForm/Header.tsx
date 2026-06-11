@@ -27,7 +27,7 @@ export function Header() {
         <AppField
           name="header.referenceId"
           children={(field) => (
-            <FormField field={field} label={t("shipment:REFERENCE_ID")} defaultValue="">
+            <FormField field={field} label={t("shipment:REFERENCE_ID")} required defaultValue="">
               <Input />
             </FormField>
           )}
@@ -35,7 +35,7 @@ export function Header() {
         <AppField
           name="header.modeOfTransport"
           children={(field) => (
-            <FormField field={field} label={t("shipment:MODE_OF_TRANSPORT")}>
+            <FormField field={field} label={t("shipment:MODE_OF_TRANSPORT")} required>
               <Select options={transportModeOptions} />
             </FormField>
           )}
@@ -43,7 +43,7 @@ export function Header() {
         <AppField
           name="header.incoterms"
           children={(field) => (
-            <FormField field={field} label={t("shipment:INCOTERMS")}>
+            <FormField field={field} label={t("shipment:INCOTERMS")} required>
               <Select options={incotermsOptions} />
             </FormField>
           )}

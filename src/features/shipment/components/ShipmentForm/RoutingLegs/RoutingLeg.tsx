@@ -67,7 +67,7 @@ export function RoutingLeg({
           <AppField
             name={`routingLegs[${index}].locationId`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:LOCATION")}>
+              <FormField field={field} label={t("shipment:LOCATION")} required>
                 <LocationSelect
                   queryParams={{
                     modeOfTransport,
@@ -82,7 +82,7 @@ export function RoutingLeg({
               <AppField
                 name={`routingLegs[${index}].carrier`}
                 children={(field) => (
-                  <FormField field={field} label={t("shipment:CARRIER")}>
+                  <FormField field={field} label={t("shipment:CARRIER")} required>
                     <CarrierSelect
                       queryParams={{
                         modeOfTransport,

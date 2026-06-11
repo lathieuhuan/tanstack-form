@@ -17,11 +17,19 @@ type FormFieldProps = {
   field: AnyFieldApi;
   className?: string;
   label?: string;
+  required?: boolean;
   defaultValue?: unknown;
   children: ReactElement<FormFieldChildProps>;
 };
 
-export function FormField({ className, label, defaultValue, children, field }: FormFieldProps) {
+export function FormField({
+  className,
+  label,
+  required,
+  defaultValue,
+  children,
+  field,
+}: FormFieldProps) {
   const { isTouched, isValid, errors } = field.state.meta;
   const value = field.state.value ?? defaultValue;
 
@@ -42,7 +50,9 @@ export function FormField({ className, label, defaultValue, children, field }: F
   return (
     <Field className={className}>
       {label ? (
-        <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+        <FieldLabel htmlFor={field.name} required={required}>
+          {label}
+        </FieldLabel>
       ) : (
         <span className="h-5 shrink-0" />
       )}

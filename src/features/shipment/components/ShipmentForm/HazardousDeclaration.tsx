@@ -19,7 +19,10 @@ export function HazardousDeclaration() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t("shipment:SHIPMENT_FORM_SECTION.HAZARDOUS_DECLARATION")}</CardTitle>
+        <CardTitle>
+          {t("shipment:SHIPMENT_FORM_SECTION.HAZARDOUS_DECLARATION")}
+          {hasHazardousCargo && <span className="text-destructive">*</span>}
+        </CardTitle>
       </CardHeader>
 
       <CardContent className="space-y-4">

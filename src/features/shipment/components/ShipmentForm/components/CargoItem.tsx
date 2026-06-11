@@ -28,7 +28,12 @@ export function CargoItem({ index }: CargoItemProps) {
         <AppField
           name={`cargoItems[${index}].description`}
           children={(field) => (
-            <FormField field={field} label={t("shipment:DESCRIPTION")} className="col-span-2">
+            <FormField
+              field={field}
+              label={t("shipment:DESCRIPTION")}
+              required
+              className="col-span-2"
+            >
               <Input />
             </FormField>
           )}
@@ -36,7 +41,7 @@ export function CargoItem({ index }: CargoItemProps) {
         <AppField
           name={`cargoItems[${index}].quantity`}
           children={(field) => (
-            <FormField field={field} label={t("shipment:QUANTITY")}>
+            <FormField field={field} label={t("shipment:QUANTITY")} required>
               <InputNumber />
             </FormField>
           )}
@@ -69,7 +74,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].dimensions.length`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:LENGTH")}>
+              <FormField field={field} label={t("shipment:LENGTH")} required>
                 <InputNumber />
               </FormField>
             )}
@@ -77,7 +82,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].dimensions.width`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:WIDTH")}>
+              <FormField field={field} label={t("shipment:WIDTH")} required>
                 <InputNumber />
               </FormField>
             )}
@@ -85,7 +90,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].dimensions.height`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:HEIGHT")}>
+              <FormField field={field} label={t("shipment:HEIGHT")} required>
                 <InputNumber />
               </FormField>
             )}
@@ -94,7 +99,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].dimensions.unit`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:UNIT")}>
+              <FormField field={field} label={t("shipment:UNIT")} required>
                 <Select options={dimensionUnitOptions} />
               </FormField>
             )}
@@ -111,7 +116,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].weight.value`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:VALUE")}>
+              <FormField field={field} label={t("shipment:VALUE")} required>
                 <InputNumber />
               </FormField>
             )}
@@ -119,7 +124,7 @@ export function CargoItem({ index }: CargoItemProps) {
           <AppField
             name={`cargoItems[${index}].weight.unit`}
             children={(field) => (
-              <FormField field={field} label={t("shipment:UNIT")}>
+              <FormField field={field} label={t("shipment:UNIT")} required>
                 <Select options={weightUnitOptions} />
               </FormField>
             )}
