@@ -5,14 +5,14 @@ import { optionalEnum, positiveNumber } from "@/utils/zod";
 import { EDimensionUnit, EIncoterms, EModeOfTransport, ERRORS, EWeightUnit } from "./constants";
 
 const dimensionsSchema = z.object({
-  length: positiveNumber,
-  width: positiveNumber,
-  height: positiveNumber,
+  length: positiveNumber(),
+  width: positiveNumber(),
+  height: positiveNumber(),
   unit: z.enum(EDimensionUnit),
 });
 
 const weightSchema = z.object({
-  value: positiveNumber,
+  value: positiveNumber(),
   unit: z.enum(EWeightUnit),
 });
 
@@ -25,7 +25,7 @@ const shipmentHeaderSchema = z.object({
 export const cargoItemSchema = z.object({
   id: z.string(),
   description: z.string().min(1),
-  quantity: positiveNumber,
+  quantity: positiveNumber(),
   dimensions: dimensionsSchema,
   weight: weightSchema,
   isHazardous: z.boolean(),
