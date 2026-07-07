@@ -1,9 +1,13 @@
-import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
+import {
+  Select as SelectPrimitive,
+  type SelectRootChangeEventDetails,
+} from "@base-ui/react/select";
+import type { ClassValue } from "clsx";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "@/utils/style";
-import { useTranslation } from "react-i18next";
-import type { ClassValue } from "clsx";
+import type { AriaAttributes, MouseEvent } from "react";
 
 const SelectRoot = SelectPrimitive.Root;
 
@@ -27,27 +31,70 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   );
 }
 
+const loadingIcon = (
+  <svg
+    data-slot="select-trigger-suffix"
+    stroke="currentColor"
+    fill="currentColor"
+    strokeWidth="0"
+    viewBox="0 0 24 24"
+    height="16px"
+    width="16px"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M18.364 5.63604L16.9497 7.05025C15.683 5.7835 13.933 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12H21C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C14.4853 3 16.7353 4.00736 18.364 5.63604Z">
+      <animateTransform
+        attributeName="transform"
+        attributeType="XML"
+        type="rotate"
+        dur="1s"
+        from="0 12 12"
+        to="360 12 12"
+        repeatCount="indefinite"
+      />
+    </path>
+  </svg>
+);
+
+type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
+  size?: "sm" | "default";
+  isLoading?: boolean;
+};
+
 function SelectTrigger({
   className,
   size = "default",
   children,
+  isLoading,
   ...props
-}: SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default";
-}) {
+}: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-sm border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-gray-200/50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "w-fit px-3 py-2 flex items-center justify-between gap-2 rounded-md border-border border bg-transparent shadow-xs transition-[color,box-shadow]",
+        "outline-none text-sm whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50",
+        "focus:ring-1 focus:ring-primary aria-invalid:border-destructive aria-invalid:focus:ring-destructive",
+        "data-[size=default]:h-9 data-[size=sm]:h-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",
+        "data-placeholder:*:data-[slot=select-value]:text-muted/60",
         className,
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon
-        render={<ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />}
+        render={
+          isLoading ? (
+            loadingIcon
+          ) : (
+            <ChevronDownIcon
+              data-slot="select-trigger-suffix"
+              className="pointer-events-none size-4 text-muted-foreground"
+            />
+          )
+        }
       />
     </SelectPrimitive.Trigger>
   );
@@ -177,38 +224,104 @@ function SelectScrollDownButton({
 
 type SelectValue = string | number;
 
+type ValueType<T, M extends boolean | undefined> = M extends true ? T[] : T;
+
+type SelectValueType<
+  T,
+  M extends boolean | undefined,
+  C extends boolean | undefined,
+> = C extends true ? ValueType<T, M> | undefined : ValueType<T, M>;
+
 export type SelectOption<T extends SelectValue> = {
   label: string;
   value: T;
   disabled?: boolean;
 };
 
-export type SelectProps<T extends SelectValue, M extends boolean | undefined = false> = Omit<
-  SelectPrimitive.Root.Props<T, M>,
-  "children" | "onValueChange"
-> & {
-  classNames?: {
-    trigger?: ClassValue;
-  };
-  options?: SelectOption<T>[];
-  onChange?: SelectPrimitive.Root.Props<T, M>["onValueChange"];
-};
+type SelectChangeEventDetails =
+  | SelectRootChangeEventDetails
+  | {
+      reason: "input-clear";
+      event: MouseEvent<HTMLButtonElement>;
+    };
 
-function Select<T extends SelectValue, M extends boolean | undefined = false>({
+export type SelectProps<
+  T extends SelectValue,
+  M extends boolean | undefined = false,
+  C extends boolean | undefined = false,
+> = Omit<SelectPrimitive.Root.Props<T, M>, "children" | "onValueChange"> &
+  AriaAttributes & {
+    classNames?: {
+      trigger?: ClassValue;
+    };
+    options?: SelectOption<T>[];
+    isLoading?: boolean;
+    allowClear?: C;
+    onChange?: (value: SelectValueType<T, M, C>, eventDetails: SelectChangeEventDetails) => void;
+  };
+
+function Select<
+  T extends SelectValue,
+  M extends boolean | undefined = false,
+  C extends boolean | undefined = true,
+>({
   classNames,
   options,
+  allowClear = true,
+  id,
+  "aria-invalid": ariaInvalid,
+  isLoading,
+  multiple,
+  value,
   onChange,
   ...rest
-}: SelectProps<T, M>) {
+}: SelectProps<T, M, C>) {
   const { t } = useTranslation("common");
 
+  const clearable = allowClear && Boolean(value);
   const noOption = !options || options.length === 0;
 
+  const handleChange: SelectPrimitive.Root.Props<T, M>["onValueChange"] = (value, event) => {
+    onChange?.(value!, event);
+  };
+
+  const handleClear = (event: MouseEvent<HTMLButtonElement>) => {
+    onChange?.(undefined as SelectValueType<T, M, C>, {
+      reason: "input-clear",
+      event,
+    });
+  };
+
   return (
-    <SelectRoot {...rest} onValueChange={onChange} items={options}>
-      <SelectTrigger className={cn("w-full", classNames?.trigger)}>
-        <SelectValue placeholder={t("SELECT")} />
-      </SelectTrigger>
+    <SelectRoot
+      {...rest}
+      value={value ?? null}
+      multiple={multiple}
+      items={options}
+      onValueChange={handleChange}
+    >
+      <div
+        data-slot="select"
+        className={cn(
+          "relative *:data-[slot=select-clear-button]:hidden hover:*:data-[slot=select-clear-button]:block",
+          clearable && "hover:**:data-[slot='select-trigger-suffix']:hidden",
+        )}
+      >
+        <SelectTrigger id={id} className="w-full" aria-invalid={ariaInvalid} isLoading={isLoading}>
+          <SelectValue placeholder="Select" />
+        </SelectTrigger>
+
+        {clearable && (
+          <button
+            data-slot="select-clear-button"
+            className="absolute right-3 top-1/2 -translate-y-1/2"
+            onClick={handleClear}
+          >
+            <XIcon className="size-4 opacity-50" />
+          </button>
+        )}
+      </div>
+
       <SelectContent alignItemWithTrigger={false} className="max-h-64">
         {options?.map((option) => (
           <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
@@ -223,14 +336,20 @@ function Select<T extends SelectValue, M extends boolean | undefined = false>({
 
 export {
   Select,
-  SelectRoot,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectRoot,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
 };
+
+declare module "@base-ui/react/select" {
+  interface ReasonToEventMap {
+    "aria-invalid"?: AriaAttributes["aria-invalid"];
+  }
+}

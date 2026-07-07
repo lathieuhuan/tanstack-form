@@ -1,32 +1,31 @@
 import z from "zod";
-import { ERRORS } from "./constants";
-import { customZodMessage } from "@/utils/error";
-import { EDimensionUnit, EWeightUnit, EModeOfTransport, EIncoterms } from "./constants";
 
-const positiveNumberSchema = z.number().nullable().pipe(z.number().min(1));
+import { customZodMessage } from "@/utils/error";
+import { optionalEnum, positiveNumber } from "@/utils/zod";
+import { EDimensionUnit, EIncoterms, EModeOfTransport, ERRORS, EWeightUnit } from "./constants";
 
 const dimensionsSchema = z.object({
-  length: positiveNumberSchema,
-  width: positiveNumberSchema,
-  height: positiveNumberSchema,
+  length: positiveNumber,
+  width: positiveNumber,
+  height: positiveNumber,
   unit: z.enum(EDimensionUnit),
 });
 
 const weightSchema = z.object({
-  value: positiveNumberSchema,
+  value: positiveNumber,
   unit: z.enum(EWeightUnit),
 });
 
 const shipmentHeaderSchema = z.object({
   referenceId: z.string().min(1),
-  modeOfTransport: z.enum(EModeOfTransport),
-  incoterms: z.enum(EIncoterms),
+  modeOfTransport: optionalEnum(EModeOfTransport),
+  incoterms: optionalEnum(EIncoterms),
 });
 
 export const cargoItemSchema = z.object({
   id: z.string(),
   description: z.string().min(1),
-  quantity: positiveNumberSchema,
+  quantity: positiveNumber,
   dimensions: dimensionsSchema,
   weight: weightSchema,
   isHazardous: z.boolean(),
@@ -71,6 +70,8 @@ export const schema = z
       });
     }
   });
+
+export type ShipmentHeaderType = z.infer<typeof shipmentHeaderSchema>;
 
 export type CargoItemsMeta = z.infer<typeof cargoItemsMeta>;
 

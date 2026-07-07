@@ -1,8 +1,7 @@
 import type { ParseKeys } from "i18next";
 
-export const DEFAULT_ERROR = "common:ERROR" as const satisfies ParseKeys;
-
 export const ERRORS = {
+  DEFAULT: "common:ERROR",
   REQUIRED: "common:ERRORS.REQUIRED",
   REQUIRED_NUMBER: "common:ERRORS.REQUIRED_NUMBER",
   NUMBER_TOO_SMALL: "common:ERRORS.NUMBER_TOO_SMALL",

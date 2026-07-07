@@ -10,7 +10,7 @@ type BaseInputNumberProps = Omit<InputProps, "value" | "onChange"> & {
 /** Default */
 type NullableInputNumberProps = BaseInputNumberProps & {
   allowEmpty?: true;
-  onChange?: (value: number | null, e: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (value: number | undefined, e: ChangeEvent<HTMLInputElement>) => void;
 };
 
 type NonNullableInputNumberProps = BaseInputNumberProps & {
@@ -63,7 +63,7 @@ export function InputNumber(props: InputNumberProps) {
       value={value == null ? "" : `${value}`}
       onChange={(value, e) => {
         if (value === "") {
-          onChange?.(null, e);
+          onChange?.(undefined, e);
           return;
         }
 

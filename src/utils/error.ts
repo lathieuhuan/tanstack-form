@@ -1,7 +1,7 @@
 import type { CustomTypeOptions, FlatNamespace, ParseKeys } from "i18next";
 import type { $ZodIssue, $ZodIssueBase } from "zod/v4/core";
 
-import { DEFAULT_ERROR, ERRORS } from "@/constants/errors";
+import { ERRORS } from "@/constants/errors";
 import { isObject } from "./object";
 
 type FieldErrorOptions = Partial<Omit<$ZodIssueBase, "message">>;
@@ -28,6 +28,7 @@ export const fieldErrorMaker =
 
 type ErrorMeta = {
   defaultValue?: string;
+  input?: unknown;
   [key: string]: unknown;
 };
 
@@ -97,27 +98,21 @@ export function parseZodIssue(issue: $ZodIssue): ParseErrorMessageResult {
               minimum: issue.minimum,
             },
           };
-        default:
-          return {
-            message: DEFAULT_ERROR,
-          };
       }
+      break;
     case "invalid_type":
       switch (issue.expected) {
         case "number":
           return {
             message: ERRORS.REQUIRED_NUMBER,
           };
-        default:
-          return {
-            message: DEFAULT_ERROR,
-          };
       }
-    default:
-      return {
-        message: DEFAULT_ERROR,
-      };
+      break;
   }
+
+  return {
+    message: issue.message as ParseKeys<FlatNamespace[]>,
+  };
 }
 
 type ParseErrorResult = ParseErrorMessageResult & {
@@ -128,30 +123,29 @@ export function parseError(error: unknown): ParseErrorResult {
   const issue = isZodIssue(error) ? error : undefined;
   const errorMsg = issue !== undefined ? issue.message : error;
 
-  if (typeof errorMsg === "string") {
-    const { meta, message } = parseErrorMessage(errorMsg);
-
-    if (meta !== undefined) {
-      return {
-        message,
-        meta,
-        issue,
-      };
-    }
-
-    if (issue === undefined) {
-      return {
-        message,
-      };
-    }
-
+  if (typeof errorMsg !== "string") {
     return {
-      ...parseZodIssue(issue),
-      issue,
+      message: ERRORS.DEFAULT,
     };
   }
 
+  const { meta, message } = parseErrorMessage(errorMsg);
+
+  if (issue === undefined) {
+    return {
+      message,
+      meta,
+    };
+  }
+
+  const result = parseZodIssue(issue);
+
   return {
-    message: DEFAULT_ERROR,
+    message: result.message,
+    meta: {
+      ...meta,
+      ...result.meta,
+    },
+    issue,
   };
 }
