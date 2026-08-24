@@ -19,6 +19,7 @@ type FormFieldProps = {
   className?: string;
   label?: string;
   required?: boolean;
+  loading?: boolean;
   defaultValue?: unknown;
   children: ReactElement<FormFieldChildProps>;
 };
@@ -27,6 +28,7 @@ export function FormField({
   className,
   label,
   required,
+  loading,
   defaultValue,
   children,
   field,
@@ -40,7 +42,7 @@ export function FormField({
   return (
     <Field className={className}>
       {label ? (
-        <FieldLabel htmlFor={field.name} required={required}>
+        <FieldLabel htmlFor={field.name} required={required} loading={loading}>
           {label}
         </FieldLabel>
       ) : (

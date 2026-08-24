@@ -41,15 +41,10 @@ export const ERRORS = {
 export const DEFAULT_CARGO_ITEM: CargoItemType = {
   id: "1",
   description: "",
-  quantity: null,
   dimensions: {
-    length: null,
-    width: null,
-    height: null,
     unit: EDimensionUnit.CM,
   },
   weight: {
-    value: null,
     unit: EWeightUnit.KG,
   },
   isHazardous: false,

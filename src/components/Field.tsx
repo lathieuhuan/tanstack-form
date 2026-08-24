@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
 
 import { cn } from "@/utils/style";
 import { Label } from "@/components/Label";
@@ -92,9 +93,10 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 
 type FieldLabelProps = React.ComponentProps<typeof Label> & {
   required?: boolean;
+  loading?: boolean;
 };
 
-function FieldLabel({ className, required, children, ...props }: FieldLabelProps) {
+function FieldLabel({ className, required, loading, children, ...props }: FieldLabelProps) {
   return (
     <Label
       data-slot="field-label"
@@ -107,6 +109,7 @@ function FieldLabel({ className, required, children, ...props }: FieldLabelProps
     >
       {children}
       {required && <span className="text-destructive">*</span>}
+      {loading && <Loader2 className="ml-2 inline-block size-4 animate-spin" />}
     </Label>
   );
 }

@@ -12,6 +12,13 @@ type AddLegButtonProps = {
 
 export function AddLegButton({ latestIndex, onAddLeg }: AddLegButtonProps) {
   const { t } = useTranslation("shipment");
+
+  // return (
+  //   <Button size="icon-xs" onClick={onAddLeg}>
+  //     <Plus />
+  //   </Button>
+  // );
+
   const { FormGroup } = useFormContext();
 
   return (

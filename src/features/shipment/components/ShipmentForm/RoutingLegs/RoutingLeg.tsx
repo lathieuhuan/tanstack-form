@@ -13,7 +13,7 @@ import {
   EventHeader,
   EventTitle,
   TimelineEvent,
-  TimelineItem,
+  TimelineItem
 } from "@/components/Timeline";
 import { Tooltip } from "@/components/Tooltip";
 import { CarrierSelect } from "../components/CarrierSelect";
@@ -66,8 +66,20 @@ export function RoutingLeg({
         <EventContent className="grid grid-cols-2 gap-4">
           <AppField
             name={`routingLegs[${index}].locationId`}
+            // validators={{
+            //   onChangeAsync: async (value) => {
+            //     console.log("validate", value);
+            //     await delay(1000);
+            //     return null;
+            //   },
+            // }}
             children={(field) => (
-              <FormField field={field} label={t("shipment:LOCATION")} required>
+              <FormField
+                field={field}
+                label={t("shipment:LOCATION")}
+                required
+                loading={field.state.meta.isValidating}
+              >
                 <LocationSelect
                   queryParams={{
                     modeOfTransport,

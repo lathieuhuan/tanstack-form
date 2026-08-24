@@ -9,7 +9,7 @@ const LANGUAGE_OPTIONS: SelectOption<string>[] = [
 export function Sidebar() {
   const { i18n } = useTranslation();
 
-  const handleChangeLanguage = (value: string | null) => {
+  const handleChangeLanguage = (value: string | undefined) => {
     if (!value) return;
 
     i18n.changeLanguage(value);
